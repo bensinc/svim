@@ -1,0 +1,39 @@
+name: svim
+options:
+  bundleIdPrefix: com.svim
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+packages:
+  SwiftTerm:
+    url: https://github.com/migueldeicaza/SwiftTerm.git
+    from: 1.0.0
+  MessagePack:
+    url: https://github.com/a2/MessagePack.swift.git
+    from: 4.0.0
+
+targets:
+  svim:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/svim
+    resources:
+      - path: Assets.xcassets
+      - path: Sources/svim/AppIcon.icns
+    dependencies:
+      - package: SwiftTerm
+      - package: MessagePack
+    info:
+      path: Sources/svim/Info.plist
+      properties:
+        CFBundleIconFile: AppIcon
+        CFBundleIconName: AppIcon
+        LSMinimumSystemVersion: "13.0"
+    settings:
+      PRODUCT_NAME: svim
+      PRODUCT_BUNDLE_IDENTIFIER: com.svim.svim
+      INFOPLIST_KEY_LSUIElement: false
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+      SWIFT_VERSION: "5.9"
